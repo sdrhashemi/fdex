@@ -9,7 +9,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Separator } from "@/components/ui/separator";
 
-export function Header() {
+interface HeaderProps {
+  selectedSymbol: string;
+  onSymbolChange: (symbol: string) => void;
+}
+
+export function Header({ selectedSymbol, onSymbolChange }: HeaderProps) {
+  const symbols = ["BTC-PERP", "ETH-PERP", "SOL-PERP"];
+
   return (
     <header className="flex items-center h-16 px-4 border-b shrink-0">
       <div className="flex items-center gap-2">
@@ -24,14 +31,19 @@ export function Header() {
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="flex items-center gap-2 text-lg">
-            BTC-PERP
+            {selectedSymbol}
             <ChevronDown className="h-4 w-4 text-muted-foreground" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent>
-          <DropdownMenuItem>BTC-PERP</DropdownMenuItem>
-          <DropdownMenuItem>ETH-PERP</DropdownMenuItem>
-          <DropdownMenuItem>SOL-PERP</DropdownMenuItem>
+          {symbols.map((symbol) => (
+            <DropdownMenuItem
+              key={symbol}
+              onSelect={() => onSymbolChange(symbol)}
+            >
+              {symbol}
+            </DropdownMenuItem>
+          ))}
         </DropdownMenuContent>
       </DropdownMenu>
 
