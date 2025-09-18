@@ -2,6 +2,12 @@
 
 import React, { useEffect, useRef } from 'react';
 
+declare global {
+  interface Window {
+    TradingView: any;
+  }
+}
+
 export function TradingViewChart() {
   const chartContainerRef = useRef<HTMLDivElement>(null);
   const scriptAppended = useRef(false);
@@ -23,9 +29,8 @@ export function TradingViewChart() {
           theme: 'dark',
           style: '1',
           locale: 'en',
-          toolbar_bg: '#f1f3f6',
           enable_publishing: false,
-          hide_side_toolbar: false,
+          hide_side_toolbar: true,
           allow_symbol_change: true,
           container_id: 'tradingview_chart_container',
         });
