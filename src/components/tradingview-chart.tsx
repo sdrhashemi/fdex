@@ -52,11 +52,7 @@ function TradingViewChartComponent({ symbol: propSymbol }: TradingViewChartProps
 
   useEffect(() => {
     if (scriptAppended.current) {
-      if (widgetRef.current) {
-        widgetRef.current.setSymbol(symbol, '60', () => {});
-      } else {
-        createWidget();
-      }
+      createWidget();
       return;
     }
 
@@ -72,6 +68,13 @@ function TradingViewChartComponent({ symbol: propSymbol }: TradingViewChartProps
     };
 
     chartContainerRef.current.appendChild(script);
+
+    return () => {
+        if (widgetRef.current) {
+            widgetRef.current.remove();
+            widgetRef.current = null;
+        }
+    }
 
   }, [symbol]);
 
