@@ -4,6 +4,7 @@ import { OrderBook } from "@/components/order-book";
 import { OrderForm } from "@/components/order-form";
 import { PositionsTable } from "@/components/positions-table";
 import { WalletOverview } from "@/components/wallet-overview";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function Home() {
   return (
@@ -19,15 +20,13 @@ export default function Home() {
           </div>
         </div>
         <div className="lg:col-span-3 flex flex-col gap-4 min-h-0">
-          <div className="flex-[2] min-h-0">
-            <OrderBook />
-          </div>
-          <div className="flex-[1.5] min-h-0">
-            <OrderForm />
-          </div>
-           <div className="flex-[1] min-h-0">
-            <WalletOverview />
-          </div>
+          <ScrollArea className="h-full">
+            <div className="flex flex-col gap-4 pr-4">
+              <OrderBook />
+              <OrderForm />
+              <WalletOverview />
+            </div>
+          </ScrollArea>
         </div>
       </main>
     </div>
