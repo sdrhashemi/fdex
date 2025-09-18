@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "trading-chart-placeholder",
+      "description": "A placeholder for the interactive trading chart.",
+      "imageUrl": "https://picsum.photos/seed/tradingchart/1200/600",
+      "imageHint": "chart graph"
+    }
+  ]
 }

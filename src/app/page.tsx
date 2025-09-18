@@ -1,3 +1,35 @@
+import { Header } from "@/components/header";
+import { TradingChart } from "@/components/trading-chart";
+import { OrderBook } from "@/components/order-book";
+import { OrderForm } from "@/components/order-form";
+import { PositionsTable } from "@/components/positions-table";
+import { WalletOverview } from "@/components/wallet-overview";
+
 export default function Home() {
-  return <></>;
+  return (
+    <div className="flex flex-col h-screen bg-background text-foreground">
+      <Header />
+      <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 overflow-hidden">
+        <div className="lg:col-span-9 flex flex-col gap-4 min-h-0">
+          <div className="flex-[3] min-h-0">
+            <TradingChart />
+          </div>
+          <div className="flex-[2] min-h-0">
+            <PositionsTable />
+          </div>
+        </div>
+        <div className="lg:col-span-3 flex flex-col gap-4 min-h-0">
+          <div className="flex-[2] min-h-0">
+            <OrderBook />
+          </div>
+          <div className="flex-[1.5] min-h-0">
+            <OrderForm />
+          </div>
+           <div className="flex-[1] min-h-0">
+            <WalletOverview />
+          </div>
+        </div>
+      </main>
+    </div>
+  );
 }
