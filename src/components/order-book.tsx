@@ -58,13 +58,13 @@ export function OrderBook() {
           </TableHeader>
           <TableBody>
             {[...asks].reverse().map((ask, index) => (
-              <TableRow key={index} className="relative">
-                <TableCell className="text-red-400 p-1.5">
+              <TableRow key={index}>
+                <TableCell className="text-red-400 p-1.5 relative">
                   {ask.price.toFixed(2)}
+                  <div className="absolute top-0 right-0 h-full bg-red-500/10" style={{ width: `${(ask.amount / 5) * 100}%`, zIndex: -1 }} />
                 </TableCell>
                 <TableCell className="text-right p-1.5">{ask.amount.toFixed(4)}</TableCell>
                 <TableCell className="text-right p-1.5">{ask.total.toFixed(2)}</TableCell>
-                 <div className="absolute top-0 left-0 h-full bg-red-500/10" style={{ width: `${(ask.amount / 5) * 100}%` }} />
               </TableRow>
             ))}
             <TableRow>
@@ -73,13 +73,13 @@ export function OrderBook() {
               </TableCell>
             </TableRow>
             {bids.map((bid, index) => (
-              <TableRow key={index} className="relative">
-                <TableCell className="text-green-400 p-1.5">
+              <TableRow key={index}>
+                <TableCell className="text-green-400 p-1.5 relative">
                   {bid.price.toFixed(2)}
+                   <div className="absolute top-0 right-0 h-full bg-green-500/10" style={{ width: `${(bid.amount / 5) * 100}%`, zIndex: -1 }} />
                 </TableCell>
                 <TableCell className="text-right p-1.5">{bid.amount.toFixed(4)}</TableCell>
                 <TableCell className="text-right p-1.5">{bid.total.toFixed(2)}</TableCell>
-                <div className="absolute top-0 left-0 h-full bg-green-500/10" style={{ width: `${(bid.amount / 5) * 100}%` }} />
               </TableRow>
             ))}
           </TableBody>
